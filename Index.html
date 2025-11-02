@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HERO JOURNEY</title>
+  <style>
+    /* ===== ESTILOS ===== */
+    :root {
+      --cor-fundo: #0a0a0a;
+      --cor-texto: #e0ffcd;
+      --cor-destaque: #00ff9d;
+      --cor-btn: #00ff9d;
+      --cor-sombra: #00ff9d40;
+      --cor-erro: #ff2e63;
+      --fonte: 'Courier New', monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --cor-fundo: #f0f8f0;
+        --cor-texto: #0a3d0a;
+        --cor-destaque: #008c52;
+        --cor-btn: #008c52;
+        --cor-sombra: #008c5240;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: var(--fonte);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      padding: 2rem;
+    }
+
+    .tela {
+      display: none;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .tela.active {
+      display: block;
+    }
+
+    .caixa {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid var(--cor-destaque);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 0 20px var(--cor-sombra);
+      text-align: center;
+      backdrop-filter: blur(5px);
+    }
+
+    h1, h2 {
+      margin-bottom: 1rem;
+      color: var(--cor-destaque);
+      text-shadow: 0 0 10px var(--cor-sombra);
+    }
+
+    h1.glitch {
+      font-size: 2.5rem;
+      position: relative;
+    }
+
+    h1.glitch::before,
+    h1.glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    h1.glitch::before {
+      color: #ff2e63;
+      animation: glitch-1 0.5s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+    }
+
+    h1.glitch::after {
+      color: #00ffff;
+      animation: glitch-2 0.5s infinite;
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    }
+
+    .digitando {
+      min-height: 3rem;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+      overflow: hidden;
+      border-right: 3px solid var(--cor-destaque);
+      white-space: pre-wrap;
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--cor-texto);
+      border: 2px solid var(--cor-btn);
+      padding: 0.8rem 1.5rem;
+      margin: 0.5rem;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, var(--cor-sombra), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before, .btn:focus::before {
+      left: 100%;
+    }
+
+    .btn:hover, .btn:focus {
+      background: var(--cor-btn);
+      color: black;
+      box-shadow: 0 0 15px var(--cor-sombra);
+      transform: translateY(-2px);
+    }
+
+    .btn.neon {
+      animation: pulsar 2s infinite;
+    }
+
+    .botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glitch-1 {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+    }
+
+    @keyframes glitch-2 {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(2px, -2px); }
+      40% { transform: translate(2px, 2px); }
+      60% { transform: translate(-2px, -2px); }
+      80% { transform: translate(-2px, 2px); }
+    }
+
+    @keyframes pulsar {
+      0%, 100% { box-shadow: 0 0 10px var(--cor-sombra); }
+      50% { box-shadow: 0 0 25px var(--cor-sombra); }
+    }
+
+    @media (max-width: 480px) {
+      .caixa { padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+      .btn { padding: 0.7rem 1.2rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" aria-live="polite">
+    <!-- TELA INICIAL -->
+    <section id="inicio" class="tela active">
+      <div class="caixa">
+        <h1 class="glitch" data-text="HERO JOURNEY">HERO JOURNEY</h1>
+        <p class="digitando" id="intro-text"></p>
+        <button class="btn neon" id="btn-iniciar">INICIAR AVENTURA</button>
+      </div>
+    </section>
+
+    <!-- TELA MEIO -->
+    <section id="meio" class="tela">
+      <div class="caixa">
+        <h2>Você está na Floresta Sombria</h2>
+        <p id="meio-texto" class="digitando"></p>
+        <div class="botoes">
+          <button class="btn escolha" data-opcao="1">Seguir o som de água</button>
+          <button class="btn escolha" data-opcao="2">Investigar a luz vermelha</button>
+          <button class="btn escolha" data-opcao="3">Voltar para casa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA FIM -->
+    <section id="fim" class="tela">
+      <div class="caixa">
+        <h2 id="fim-titulo"></h2>
+        <p id="fim-texto" class="digitando"></p>
+        <button class="btn neon" id="btn-reiniciar">JOGAR NOVAMENTE</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== DADOS FAKE =====
+    const textos = {
+      intro: "Bem-vindo, jovem herói de 17 anos. A floresta sussurra seu nome. Você está pronto para se tornar lenda?",
+      meio: "A névoa cobre o chão. O vento carrega cheiro de terra molhada. Algo se move entre as árvores...",
+      finais: {
+        1: { titulo: "A Fonte da Vida", texto: "Você encontra uma fonte cristalina. Bebe. Uma energia antiga corre em suas veias. Você agora é imortal. Mas sozinho. Para sempre." },
+        2: { titulo: "O Olho do Demônio", texto: "A luz vermelha era um olho. Ele pisca. Você vira pedra. Seus amigos contam sua história como alerta. 'Nunca siga a luz.'" },
+        3: { titulo: "O Herói Covarde", texto: "Você volta pra casa. Sua mãe faz bolo. Seus amigos riem de você. Mas você vive. E isso... é suficiente." }
+      }
+    };
+
+    // ===== ELEMENTOS =====
+    const els = {
+      telas: document.querySelectorAll('.tela'),
+      introText: document.getElementById('intro-text'),
+      meioTexto: document.getElementById('meio-texto'),
+      fimTitulo: document.getElementById('fim-titulo'),
+      fimTexto: document.getElementById('fim-texto'),
+      btnIniciar: document.getElementById('btn-iniciar'),
+      btnReiniciar: document.getElementById('btn-reiniciar')
+    };
+
+    // ===== FUNÇÃO DE DIGITAÇÃO =====
+    function digitar(el, texto, cb = null, vel = 30) {
+      el.textContent = '';
+      el.style.borderRightColor = 'var(--cor-destaque)';
+      let i = 0;
+      const int = setInterval(() => {
+        if (i < texto.length) {
+          el.textContent += texto.charAt(i++);
+        } else {
+          clearInterval(int);
+          el.style.borderRightColor = 'transparent';
+          if (cb) cb();
+        }
+      }, vel);
+    }
+
+    // ===== MUDAR TELA =====
+    function irPara(id) {
+      els.telas.forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // ===== INICIAR =====
+    els.btnIniciar.addEventListener('click', () => {
+      irPara('meio');
+      digitar(els.meioTexto, textos.meio);
+    });
+
+    // ===== ESCOLHAS =====
+    document.querySelectorAll('.escolha').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const op = btn.dataset.opcao;
+        const f = textos.finais[op];
+        irPara('fim');
+        els.fimTitulo.textContent = f.titulo;
+        digitar(els.fimTexto, f.texto, () => els.btnReiniciar.focus());
+      });
+    });
+
+    // ===== REINICIAR =====
+    els.btnReiniciar.addEventListener('click', () => {
+      irPara('inicio');
+      digitar(els.introText, textos.intro);
+    });
+
+    // ===== INÍCIO AUTOMÁTICO =====
+    digitar(els.introText, textos.intro);
+  </script>
+</body>
+</html>
